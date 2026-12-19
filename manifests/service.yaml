@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: wil-playground
+  namespace: dev
+spec:
+  type: LoadBalancer        # K3s ServiceLB opens 8888 on the node → k3d -p maps it to the host
+  selector:
+    app: wil-playground
+  ports:
+    - port: 8888
+      targetPort: 8888
